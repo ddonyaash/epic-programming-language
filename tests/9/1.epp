@@ -1,0 +1,49 @@
+func print(t: *BinTree): none {
+    if t == null then return;
+    print((*t).l);
+    write((*t).v, ' ');
+    print((*t).r);
+}
+
+func print2(t: *BinTree): none {
+    if t == null then return;
+    print(t->l);
+    write(t->v, ' ');
+    print(t->r);
+}
+
+struct BinTree {
+    l: *BinTree;
+    r: *BinTree;
+    v: i64;
+}
+
+func build(v: i64): *BinTree {
+    var res: *BinTree = new BinTree;
+    (*res).v = v;
+    res->l = null;
+    res->r = null;
+    return res;
+}
+
+func free_tree(t: *BinTree): none {
+    if t == null then return;
+    free_tree(t->l);
+    free_tree(t->r);
+    delete t;
+}
+
+func main(): i64 {
+    var t: *BinTree = build(4);
+    t->l = build(2);
+    t->l->l = build(1);
+    t->l->r = build(3);
+    t->r = build(6);
+    t->r->l = build(5);
+    print(t);
+    write('\n');
+    print2(t);
+    write('\n');
+    free_tree(t);
+    return 0;
+}

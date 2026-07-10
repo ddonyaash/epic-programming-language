@@ -1,0 +1,104 @@
+func brk(a: i64, b: i64, c: i64): none {
+    for i in 0 .. 10 do {
+        for j in 0 .. 10 do {
+            write(i, ' ', j, '\n');
+            if j == a then break;
+            if j == b then return;
+            if j == c then {
+                if i == c then {
+                    if 42 == 43 then; else {{{continue;}}}
+                }
+            }
+        }
+    }
+}
+
+func brk2(a: i64, b: i64, c: i64): none {
+    for i in 0 .. 10 do {
+        for j in 0 .. 10 do {
+            write(i, ' ', j, '\n');
+            if j == a then continue;
+            if j == b & i == b then {
+                if i != b then; else {{{return;}}}
+            }
+            if j == c then {
+                if i == c then {
+                    if 42 == 43 then; else {{{break;}}}
+                }
+            }
+        }
+    }
+}
+
+func brk3(a: i64, b: i64, c: i64): none {
+    var i: i64 = -1;
+    while i < 10 do {
+        i = i + 1;
+        var j: i64 = -1;
+        while j < 10 do {
+            j = j + 1; 
+            write(i, ' ', j, '\n');
+            if j == a then continue;
+            if j == b & i == b then {
+                if i != b then; else {{{return;}}}
+            }
+            if j == c then {
+                if i == c then {
+                    if 42 == 43 then; else {{{break;}}}
+                }
+            }
+        }
+    }
+}
+
+func main(): i64 {
+    brk(1, 2, 3);
+    write('-', '-', '-', '\n');
+    brk(1, 3, 2);
+    write('-', '-', '-', '\n');
+    brk(2, 1, 3);
+    write('-', '-', '-', '\n');
+    brk(2, 3, 1);
+    write('-', '-', '-', '\n');
+    brk(3, 1, 2);
+    write('-', '-', '-', '\n');
+    brk(3, 2, 1);
+    write('=', '=', '=', '\n');
+    brk2(1, 2, 3);
+    write('-', '-', '-', '\n');
+    brk2(1, 3, 2);
+    write('-', '-', '-', '\n');
+    brk2(2, 1, 3);
+    write('-', '-', '-', '\n');
+    brk2(2, 3, 1);
+    write('-', '-', '-', '\n');
+    brk2(3, 1, 2);
+    write('-', '-', '-', '\n');
+    brk2(3, 2, 1);
+    write('=', '=', '=', '\n');
+    brk2(1, 2, 3);
+    write('-', '-', '-', '\n');
+    brk2(1, 3, 2);
+    write('-', '-', '-', '\n');
+    brk2(2, 1, 3);
+    write('-', '-', '-', '\n');
+    brk2(2, 3, 1);
+    write('-', '-', '-', '\n');
+    brk2(3, 1, 2);
+    write('-', '-', '-', '\n');
+    brk2(3, 2, 1);
+    write('=', '=', '=', '\n');
+    brk3(1, 2, 3);
+    write('-', '-', '-', '\n');
+    brk3(1, 3, 2);
+    write('-', '-', '-', '\n');
+    brk3(2, 1, 3);
+    write('-', '-', '-', '\n');
+    brk3(2, 3, 1);
+    write('-', '-', '-', '\n');
+    brk3(3, 1, 2);
+    write('-', '-', '-', '\n');
+    brk3(3, 2, 1);
+    write('=', '=', '=', '\n');
+    return 0;
+}

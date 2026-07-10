@@ -1,0 +1,23 @@
+func do4(a: i64, b: i64): i64 {
+    return a * b + a % b;
+}
+
+func main(): i64 {
+    write(do1(123, 456), '\n');
+    write(do1(2024, 1231), '\n');
+    write(do4(123, 456), '\n');
+    write(do4(2024, 1231), '\n');
+    return 0;
+}
+
+func do1(a: i64, b: i64): i64 {
+    return do2(a + b, a - b/3) * do3(a - b);
+}
+
+func do2(a: i64, b: i64): i64 {
+    return do3(a + b / 2);
+}
+
+func do3(x: i64): i64 {
+    return x + x%7;
+}

@@ -1,0 +1,21 @@
+func fn1(a: i32, b: i64, c: char): char {
+    return (a@i64+b@i64+c@i64)@char;
+}
+
+func fn2(a: i32, b: i64, c: char): i32 {
+    return (a@i64+b@i64+c@i64)@i32;
+}
+
+func fn3(a: i32, b: i64, c: char): i64 {
+    return (a@i64+b@i64+c@i64);
+}
+
+func main(): i64 {
+    var a: i32 = 2147483647@i32;
+    var b: i64 = 123456789012;
+    var c: char = '@';
+    write(fn1(a, b, c), '\n');
+    write(fn2(a, b, c), '\n');
+    write(fn3(a, b, c), '\n');
+    return 10 - 10;
+}

@@ -1,0 +1,20 @@
+func abs(x: f64): f64 {
+    if x < 0.0 then return x;
+    return -x;
+}
+
+func sqrt(n: f64): f64 {
+    var x: f64 = 1.0;
+    for i in 0 .. 10 do {
+        x = (x + n/x) / 2.0; 
+    }
+    return x;
+}
+
+func main(): i64 {
+    for i in 1 .. 20 do {
+        var s: f64 = sqrt(i@f64);
+        write(i, ' ', sqrt(i@f64), ' ', s, ' ', s*s, '\n');
+    }
+    return 0;
+}

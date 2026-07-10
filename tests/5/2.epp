@@ -1,0 +1,73 @@
+func i2b(x: i64): bool {
+    if x == 0 then {
+        { return false; }
+    }
+    if x == 1 then {
+        return true;
+    }
+    return true;
+}
+
+func i2b2(x: i64): bool {
+    if x == 1 then return true;
+    {{{
+        var b: bool = true;
+        {
+            b = !b;
+            { return b; }
+        }
+    }}}
+}
+
+func fail(): none {
+    write(';', '(', '\n');
+}
+
+func c1(x: i64, y: i64): none {
+    write('-', '>', ' ', x, ' ', y, '\n');
+    if i2b(x) != i2b2(x) then fail();
+    if i2b(y) == i2b2(y) then ; else fail();
+    var a: bool = i2b(x);
+    var b: bool = i2b(y);
+    if a then if b then write('1', '\n'); else write('2', '\n');
+    var u: char = '@';
+    if a then {
+        var u: char = '3';
+        if b then write(u, '\n'); else write(u+'\x01', '\n');
+    } else {
+        var u: char = '5';
+        if b then write(u, '\n'); else write(u+'\x01', '\n');
+    }
+    write(u, ':', 'd', 'o', 'n', 'e', '\n');
+}
+
+func complex(a: i64, b: i64): none {
+    if a == 0 then {
+        write('A', '\n');
+        return none;
+    }
+    if a != 1 then write('B', '\n'); else {
+        write('C', '\n');
+        return none;
+    }
+    var u: i64 = a + b;
+    if a+1 == b then u = u+1;
+    if a == b then {{{{
+        write('D', '\n');
+        {{{
+            return none;
+        }}}
+    }}}}
+    write('D', ' ', a, ' ', b, ' ', u, '\n');
+    return;
+}
+
+func main(): i64 {
+    for i in 0 .. 2 do
+        for j in 0 .. 2 do
+            c1(i, j);
+    for i in 0 .. 4 do
+        for j in 0 .. 4 do
+            complex(i, j);
+    return 0;
+}

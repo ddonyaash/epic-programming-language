@@ -1,0 +1,42 @@
+func my_strlen(s: *char): i64 {
+    var i: i64 = 0;
+    while s[i] != '\x00' do i = i + 1;
+    return i;
+}
+
+func my_strcpy(d: *char, s: *char): none {
+    while *s != '\x00' do {
+        *d = *s;
+        s = &s[1];
+        d = &d[1];
+    }
+    *d = *s;
+}
+
+func main(): i64 {
+    var a: *char = "Hello, world!";
+    write(a, '\n');
+    write(&a[7], '\n');
+    for i in 0 .. 14 do {
+        if a[i] == '\x00' then
+            write("end\n");
+        else
+            write(a[i], ' ', a[i]@i64, '\n');
+    }
+    write(my_strlen(a), '\n');
+    var b: *char = new[30] char;
+    b[19] = '\x00';
+    for i in 0 .. 29 do {
+        b[i] = 'A';
+    }
+    write(b, '\n');
+    my_strcpy(b, a);
+    write(b, '\n');
+    my_strcpy(&b[7], "LLVM and ANTLR!");
+    write(b, '\n');
+    my_strcpy(&b[7], "*char type!");
+    write(b, '\n');
+    b[5] = '!';
+    write(b, '\n');
+    return 0;
+}

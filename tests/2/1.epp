@@ -1,0 +1,46 @@
+func main(): i64 {
+    var a: i32 = 42@i32;
+    var b: i64 = 314159;
+    var c: char = 'u';
+    write(a, ' ', b, ' ', c, '\n');
+    write(a@i64 + b, ' ', a * c@i32, '\n');
+    var d: i64;
+    d = 5;
+    write(d*d, '\n');
+    d = b / a@i64;
+    write(d*d, '\n');
+    write('A', ':', a, ' ', b, ' ', d, '\n');
+    {
+        write('B', ':', a, ' ', b, ' ', d, '\n');
+        var b: i64 = 4242;
+        write('C', ':', a, ' ', b, ' ', d, '\n');
+        var d: char = 'X';
+        write('D', ':', a, ' ', b, ' ', d, '\n');
+        {
+            a = 43@i32;
+            write('E', ':', a, ' ', b, ' ', d, '\n');
+            var a: i32 = 24@i32;
+            write('F', ':', a, ' ', b, ' ', d, '\n');
+            var d: char = 'Y';
+            write('G', ':', a, ' ', b, ' ', d, '\n');
+        }
+        write('H', ':', a, ' ', b, ' ', d, '\n');
+        b = 4243;
+        write('I', ':', a, ' ', b, ' ', d, '\n');
+    }
+    write('J', ':', a, ' ', b, ' ', d, '\n');
+    {}{;}{;;;}{;}{}
+    {{{'o';'k';}}}
+    var v1: i64 = '+'@i64;
+    var v2: i64 = '-'@i64;
+    write(v1+v2, ' ', v1-v2, ' ', v1*v2, ' ', v1/v2, ' ', v1%v2, '\n');
+    var e: char;
+    e = '\n';
+    write('!', e, '!', e);
+    e = '!';
+    write('!', e, '!', e, '\n');
+    {
+        write('!', e, '!', e, '\n');
+    }
+    return 0;
+}

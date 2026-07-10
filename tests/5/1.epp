@@ -1,0 +1,12 @@
+func main(): i64 {
+    var height: i64 = 4;
+    hanoi(height, 0@i32, 1@i32, 2@i32);
+    return 0;
+}
+
+func hanoi(d: i64, a: i32, b: i32, c: i32): none {    
+    if d == 0 then return none;
+    hanoi(d-1, a, c, b);
+    write(a, '-', '>', c, '\n');
+    hanoi(d-1, b, a, c);
+}

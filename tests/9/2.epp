@@ -1,0 +1,88 @@
+struct Pets {
+    data: *Pet;
+    len: i64;
+}
+
+struct Pet {
+    name: *char;
+}
+
+struct Person {
+    name: *char;
+    age: i64;
+    money: f64;
+    pets: Pets;
+}
+
+func print(p: *Person, n: i64): none {
+    for i in 0 .. n do {
+        write(p[i].name, " (", p[i].age, ") has $", p[i].money, " and ", p[i].pets.len, " pets: ");
+        for j in 0 .. p[i].pets.len do {
+            if j != 0 then write(", ");
+            write(p[i].pets.data[j].name);
+        }
+        write('\n');
+    }
+    write("---\n");
+}
+
+func my_strcmp(a: *char, b: *char): bool {
+    var i: i64 = 0;
+    while a[i] == b[i] do {
+        if a[i] == '\x00' then return true;
+        i = i + 1;
+    }
+    return false;
+}
+
+func find(p: *Person, n: i64, name: *char): *Person {
+    for i in 0 .. n do
+        if my_strcmp(name, p[i].name) then return &p[i];
+    return null;
+}
+
+func main(): i64 {
+    var p: *Person = new[3] Person;
+    p[0].name = "John";
+    p[0].age = 42;
+    p[0].money = 12345.67;
+    p[0].pets.data = new[2] Pet;
+    p[0].pets.len = 2;
+    p[0].pets.data[0].name = "Charlie";
+    p[0].pets.data[1].name = "Felix";
+    p[1].name = "Steve";
+    p[1].age = 24;
+    p[1].money = -43.21;
+    p[1].pets.data = null;
+    p[1].pets.len = 0;
+    p[2].name = "Kate";
+    p[2].age = 33;
+    p[2].money = 76543.21;
+    p[2].pets = p[0].pets;
+    print(p, 3);
+    for i in 0 .. 3 do {
+        var pp: Person = p[i];
+        pp.age = pp.age + 1;
+        write(pp.age, ' ');
+    }
+    write('\n');
+    print(p, 3);
+    for i in 0 .. 3 do {
+        var pp: *Person = &p[i];
+        pp->age = pp->age + 1;
+        write(pp->age, ' ');
+    }
+    write('\n');
+    print(p, 3);
+    write('\n');
+    find(p, 3, "Steve")->money = 87654.32;
+    var steve_pets: Pets;
+    steve_pets.len = 1;
+    steve_pets.data = new Pet;
+    steve_pets.data[0].name = "CatGPT";
+    find(p, 3, "Steve")->pets = steve_pets;
+    find(p, 3, "John")->money = 9876.54;
+    print(p, 3);
+    // I am too lazy to free the memory here...
+    return 0;
+}

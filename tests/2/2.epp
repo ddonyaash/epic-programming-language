@@ -1,0 +1,29 @@
+func main(): i64 {
+    var a: i64 = 4;
+    var b: i64 = 5;
+    write(a, ' ', b, '\n');
+    {
+        a = 6;
+        write(a, ' ', b, '\n');
+        var a: i64 = 7;
+        write(a, ' ', b, '\n');
+        {
+            write(a, ' ', b, '\n');
+            var a: i64 = 8;           
+            write(a, ' ', b, '\n');
+            a = 9;
+            write(a, ' ', b, '\n');
+        }
+        write(a, ' ', b, '\n');
+        {
+            write(a, ' ', b, '\n');
+            var b: i64 = 10;
+            write(a, ' ', b, '\n');
+            a = 11;
+            write(a, ' ', b, '\n');
+        }
+        write(a, ' ', b, '\n');
+    };
+    write(a, ' ', b, '\n');
+    return 0;
+}

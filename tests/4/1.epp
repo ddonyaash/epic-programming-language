@@ -1,0 +1,39 @@
+func some(a: bool, b: bool, c: bool): bool {
+    return a & b & c;
+}
+
+func check(a: bool, b: bool): none {
+    write(a, ' ', b, ':', ' ', a&b, ' ', a|b, ' ', b&a, ' ', b|a, '\n');
+    return none;
+}
+
+func do1(): bool {
+    write('1', '\n');
+    return true;
+}
+
+func do2(): bool {
+    write('2', '\n');
+    return false;
+}
+
+func main(): i64 {
+    write(some(true, true, true), ' ', some(false, true, true), ' ', some(false, false, false), '\n');
+    var a: bool = true;
+    write(!a, ' ', !!a, ' ', !!!a, '\n');
+    a = false;
+    var b: bool = true;
+    write(!b, ' ', !!b, ' ', !!!b, '\n');
+    write(a&b, ' ', a|b, '\n');
+    check(a, b);
+    b = false;
+    check(a, b);
+    a = true;
+    check(a, b);
+    check(true, a);
+    do1() & do2();
+    do2() & do1();
+    do1() | do2();
+    do2() | do1();
+    return 0;
+}

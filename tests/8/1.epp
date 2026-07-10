@@ -1,0 +1,58 @@
+func main(): i64 {
+    var n: i64 = 1000000;
+    n = n + 1;
+    if n < 2 then {
+        write(':', '(', '\n');
+        return 1;
+    }
+
+    var prime: *bool = new[n] bool;
+    prime[0] = false;
+    prime[1] = false;
+    for i in 2 .. n do {
+        prime[i] = true;
+    }
+
+    for i in 2 .. n do {
+        if !prime[i] then continue;
+        var j: i64 = i*i;
+        while j < n do {
+            prime[j] = false;
+            j = j + i;
+        }
+    }
+
+    var sum1: i64 = 0;
+    for i in 0 .. n do {
+        if prime[i] then {
+            sum1 = sum1 + i;
+        }
+    }
+    write(sum1, '\n');
+
+    delete prime;
+
+    var sum2: i64 = 0;
+    for i in 0 .. n do {
+        if is_prime(i) then {
+            sum2 = sum2 + i;
+        }
+    }
+    write(sum2, '\n');
+
+    return 0;
+}
+
+func is_prime(x: i64): bool {
+    if x < 2 then {
+        return false;
+    }
+    var i: i64 = 2;
+    while i*i <= x do {
+        if x % i == 0 then {
+            return false;
+        }
+        i = i + 1;
+    }
+    return true;
+}

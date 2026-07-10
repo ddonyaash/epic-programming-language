@@ -1,0 +1,11 @@
+func doit(a: bool, b: bool): none {
+    write(a == b, ' ', a != b, '\n');
+}
+
+func main(): i64 {
+    doit(true, true);
+    doit(true, false);
+    doit(false, true);
+    doit(false, false);
+    return 0;
+}

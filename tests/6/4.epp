@@ -1,0 +1,15 @@
+func main(): i64 {
+    for i in -5 .. 5 do {
+        write(i@f32, ' ', i@f64, '\n');
+    }
+    for i in -5 @ i32 .. 5 @ i32 do {
+        write(i@f32, ' ', i@f64, '\n');
+    }
+    for i in -'Z' .. -'X' do {
+        write(i@f32, ' ', i@f64, '\n');
+    }
+    for i in 'A' .. 'C' do {
+        write(i@f32, ' ', i@f64, '\n');
+    }
+    return 0;
+}

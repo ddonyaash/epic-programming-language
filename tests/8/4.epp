@@ -1,0 +1,13 @@
+func main(): i64 {
+    var x: *i64 = new['\x7f'] i64;
+    x[' '] = 10;
+    x['!'] = 11;
+    write(x[32], ' ', x[32@i32], ' ', x[' '], '\n');
+    write(x[33], ' ', x[33@i32], ' ', x['!'], '\n');
+    delete x;
+    var y: *i64 = new[30] i64;
+    y['a'] = 42;
+    write(y['a'], ' ', y['a'@i32], '\n');
+    delete y;
+    return 0;
+}

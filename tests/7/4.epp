@@ -1,0 +1,14 @@
+func some(x: *i64, y: *i64): *i64 {
+    if *x < *y then return x;
+    return y;
+}
+
+func main(): i64 {
+    var a: i64 = 3;
+    var b: i64 = 5;
+    *some(&a, &b) = 6;
+    write(a, ' ', b, '\n');
+    *some(&a, &b) = 7;
+    write(a, ' ', b, '\n');
+    return *&b - *&a - 1;
+}

@@ -1,0 +1,22 @@
+func restor(): none {
+    var i: i64 = 100500;
+    for i in 0 .. 10 do {
+        write(i, '\n');
+    }
+    write(i, '\n');
+}
+
+func main(): i64 {
+    restor();
+    for i in 'A' .. ('Z' + '\x01') do write(i);
+    write('\n');
+    for i in 0@i32 .. 10@i32 do {
+        write(i, ' ');
+    }
+    write('\n');
+    for i in 0 .. 10 do
+        for j in i .. i*2 do
+            write('(', i, ',', ' ', j, ')', ' ');
+    write('\n');
+    return 0;
+}

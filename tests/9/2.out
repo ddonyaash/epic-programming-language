@@ -1,0 +1,19 @@
+John (42) has $12345.67 and 2 pets: Charlie, Felix
+Steve (24) has $-43.21 and 0 pets: 
+Kate (33) has $76543.21 and 2 pets: Charlie, Felix
+---
+43 25 34 
+John (42) has $12345.67 and 2 pets: Charlie, Felix
+Steve (24) has $-43.21 and 0 pets: 
+Kate (33) has $76543.21 and 2 pets: Charlie, Felix
+---
+43 25 34 
+John (43) has $12345.67 and 2 pets: Charlie, Felix
+Steve (25) has $-43.21 and 0 pets: 
+Kate (34) has $76543.21 and 2 pets: Charlie, Felix
+---
+
+John (43) has $9876.54 and 2 pets: Charlie, Felix
+Steve (25) has $87654.32 and 1 pets: CatGPT
+Kate (34) has $76543.21 and 2 pets: Charlie, Felix
+---

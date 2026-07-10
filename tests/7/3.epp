@@ -1,0 +1,63 @@
+func wc(x: *char): none {
+    write(*x, '\n');
+}
+
+func wi(x: *i64): none {
+    write(*x, '\n');
+}
+
+func wf(x: *f64): none {
+    write(*x, '\n');
+}
+
+func wii(x: **i64): none {
+    write(**x, '\n');
+}
+
+func main(): i64 {
+    {
+        var a: *char = new char;
+        *a = '@';
+        var b: char = '%';
+        wc(a); wc(&b);
+        delete a;
+        a = null;
+        if a == null then write('o', 'k', '\n');
+    }
+    {
+        var a: *i64 = new i64;
+        *a = 42;
+        var b: i64 = 43;
+        wi(a); wi(&b);
+        delete a;
+        a = null;
+        if a != null then write('\n'); else write('o', 'k', '\n');
+        a = null;
+        if a == null then write('o', 'k', '\n');
+    }
+    {
+        var a: *f64 = new f64;
+        *a = 42.0;
+        var b: f64 = 43.0;
+        wf(a); wf(&b);
+        delete a;
+        a = null;
+        if a != null then write('\n'); else write('o', 'k', '\n');
+    }
+    {
+        var a: **i64 = new *i64;
+        *a = new i64;
+        **a = 42;
+        var tmp: i64 = 43;
+        var b: *i64 = &tmp;
+        wii(a); wii(&b);
+        delete *a;
+        *a = null;
+        if *a == null then write('O', 'K', '\n');
+        if a == null then write('B', 'A', 'D', '\n');
+        delete a;
+        a = null;
+        if a == null then write('o', 'k', '\n');
+    }
+    return 0;
+}

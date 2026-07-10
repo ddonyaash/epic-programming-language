@@ -1,0 +1,32 @@
+func main(): i64 {
+    write(-5 + -6, '\n');
+    write(-5 + 6, '\n');
+    write(5 + -6, '\n');
+    write(-5 - -6, '\n');
+    write(5 - -6, '\n');
+    write(5 * -6, '\n');
+    write(-5 * 6, '\n');
+    write(-5 * -6, '\n');
+    write(-10 / 3, '\n');
+    write(-10 / -3, '\n');
+    write(10 / -3, '\n');
+    write(-10 % 3, '\n');
+    write(-10 % -3, '\n');
+    write(10 % -3, '\n');
+    write('-', '-', '-', '\n');
+    write(-5@i32 + -6@i32, '\n');
+    write(-5@i32 + 6@i32, '\n');
+    write(5@i32 + -6@i32, '\n');
+    write(-5@i32 - -6@i32, '\n');
+    write(5@i32 - -6@i32, '\n');
+    write(5@i32 * -6@i32, '\n');
+    write(-5@i32 * 6@i32, '\n');
+    write(-5@i32 * -6@i32, '\n');
+    write(-10@i32 / 3@i32, '\n');
+    write(-10@i32 / -3@i32, '\n');
+    write(10@i32 / -3@i32, '\n');
+    write(-10@i32 % 3@i32, '\n');
+    write(-10@i32 % -3@i32, '\n');
+    write(10@i32 % -3@i32, '\n');
+    return 0;
+}

@@ -1,0 +1,16 @@
+func swap(a: *i64, b: *i64): none {
+    var tmp: i64 = *a;
+    *a = *b;
+    *b = tmp;
+}
+
+func main(): i64 {
+    var a: i64 = 1;
+    var b: i64 = 2;
+    write(a, ' ', b, '\n');
+    swap(&a, &b);
+    write(a, ' ', b, '\n');
+    swap(&a, &b);
+    write(a, ' ', b, '\n');
+    return 0;
+}

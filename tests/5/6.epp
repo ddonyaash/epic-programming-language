@@ -1,0 +1,7 @@
+func main(): i64 {
+    for i in 0 .. 0 do write(i, '\n');
+    write('-', '\n');
+    for i in 0 .. 1 do write(i, '\n');
+    write('-', '\n');
+    return 0;
+}

@@ -1,0 +1,47 @@
+func print32(x: i32): none {
+    write('x', ' ', '=', ' ', x, '\n');
+    return;
+}
+
+func print64(y: i64): none {
+    y = y + 1;
+    {
+        y = y - 1;
+        write('y', ' ', '=', ' ', y, '\n');
+        return none;
+    }
+}
+
+func somefunc(a: char, b: char): none {
+    write(a, b, '\n');
+}
+
+func someotherfunc(x: char): i64 {
+    {{{
+        write('g', 'o', 't', ' ', x, '\n');
+        var z: i64 = x@i64 % 10;
+        none   ;
+        none  ;;;
+        none ;;;;;
+        {
+            return z@i64@i32@i64@i64;
+        }
+    }}}
+}
+
+func main(): i64 {
+    print32(10@i32);
+    print64(1234567890);
+    somefunc('H', 'I');
+    none;none;none;
+    print64(someotherfunc('@'));
+    return 0;
+}
+
+func loop1(x: i64): i64 {
+    return loop2(x);
+}
+
+func loop2(x: i64): i64 {
+    return loop1(x);
+}

@@ -1,0 +1,19 @@
+func outer(x: i64): i32 {
+    var a: i32 = x@i32;
+    a = a * 2@i32 + 1@i32 + a@i32 % 3@i32;
+    return a;
+}
+
+func inner(x: i64): i32 {
+    var a: i32 = outer(x) + 1@i32;
+    a = a + outer(outer(x)@i64);
+    return a;
+}
+
+func main(): i64 {
+    write(inner(1), ' ', inner(2), ' ', inner(3), ' ', inner(4), ' ', inner(5), '\n');
+    write(inner(6), ' ', inner(7), ' ', inner(8), ' ', inner(9), ' ', inner(10), '\n');
+    write(inner(11), ' ', inner(12), ' ', inner(13), ' ', inner(14), ' ', inner(15), '\n');
+    write(inner(16), ' ', inner(17), ' ', inner(18), ' ', inner(19), ' ', inner(20), '\n');
+    return 0;
+}
